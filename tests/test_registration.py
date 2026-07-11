@@ -72,6 +72,7 @@ class TestRegistration:
         driver.find_element(*RegistrationLocators.REGISTRATION_BUTTON).click()
 
         assert driver.current_url == current_url_before
+        
 
     def test_registration_falied_with_empty_email_field(self, driver, registration_data):
         driver.get(REGISTRATION_URL)
