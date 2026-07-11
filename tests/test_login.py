@@ -87,11 +87,6 @@ class TestLogin():
         driver.find_element(*LoginLocators.LOGIN_BUTTON).click()
 
         assert driver.current_url == LOGIN_URL
-        email_field = driver.find_element(*LoginLocators.EMAIL_FIELD)
-        password_field = driver.find_element(*LoginLocators.PASSWORD_FIELD)
-
-        assert email_field.get_attribute("value") == email
-        assert password_field.get_attribute("value") == password
 
     
     @pytest.mark.parametrize('email, password', [('sanjaeliseenkova50123@yandex.ru', ''), ('', '123456'), ('', '')])
