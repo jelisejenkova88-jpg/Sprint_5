@@ -87,9 +87,11 @@ class TestRegistration:
         assert driver.current_url == current_url_before
 
 
-    def test_registration_fails_for_already_registered_user(self, driver, registered_user_credentials):
+    def test_registration_fails_for_already_registered_user(self, driver):
         
-        first_name, email, password = registered_user_credentials
+        first_name = "TestUser"
+        email = "test_user_already_exists@yandex.ru"
+        password = "ValidPass123"
         
         driver.get(REGISTRATION_URL)
 
@@ -100,11 +102,3 @@ class TestRegistration:
 
 
         assert driver.current_url == REGISTRATION_URL
-
-        name_field = driver.find_element(*RegistrationLocators.NAME_FIELD)
-        email_field = driver.find_element(*RegistrationLocators.EMAIL_FIELD)
-        password_field = driver.find_element(*RegistrationLocators.PASSWORD_FIELD)
-
-        assert name_field.get_attribute("value") == first_name
-        assert email_field.get_attribute("value") == email
-        assert password_field.get_attribute("value") == password

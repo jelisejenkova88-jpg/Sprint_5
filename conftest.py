@@ -24,11 +24,6 @@ def registration_data():
 
 
 @pytest.fixture()
-def registered_user_credentials():
-    return "TestUser", "test_user_already_exists@yandex.ru", 'ValidPass123'
-
-
-@pytest.fixture()
 def logged_in_personal_account(driver):
     email = Credentials.email
     password = Credentials.password
